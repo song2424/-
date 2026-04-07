@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>星途物理教育 | 公益科普服务团 · 管理员系统</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef5ff 0%, #d4e5fc 100%);
+            color: #03396c;
+        }
+
+        :root {
+            --primary-deep: #0a2f6c;
+            --primary-bright: #1e6fdf;
+            --primary-soft: #3a86ff;
+            --accent-wave: #4cc9f0;
+            --glass-bg: rgba(255, 255, 255, 0.94);
+            --shadow-md: 0 12px 28px -8px rgba(0, 20, 50, 0.12);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(125deg, #0a2f6c 0%, #0e4b9e 100%);
+            padding: 2rem 1.5rem;
+            border-radius: 48px;
+            box-shadow: var(--shadow-md);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            font-size: 2.2rem;
+            color: #ffd966;
+        }
+
+        .slogan {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 0.6rem 0 0.3rem;
+            background: rgba(255, 255, 240, 0.2);
+            display: inline-block;
+            padding: 0.2rem 1.5rem;
+            border-radius: 40px;
+        }
+
+        .mission {
+            max-width: 680px;
+            margin: 0.8rem auto 0;
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.8rem;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .stats-card {
+            background: #0a2f6c;
+            padding: 0.3rem 1rem;
+            border-radius: 32px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(30, 111, 223, 0.3);
+            padding-bottom: 0.6rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.6rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            background: #eef2fa;
+            color: #0a2f6c;
+            transition: all 0.2s;
+        }
+
+        .tab-btn i {
+            margin-right: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-bright);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 111, 223, 0.3);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .video-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(76, 201, 240, 0.4);
+            position: relative;
+        }
+
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 35, 70, 0.2);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            background: #000;
+            aspect-ratio: 16 / 9;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1rem 1.2rem 1.2rem;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #022b49;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .category-badge {
+            font-size: 0.7rem;
+            background: #4cc9f0;
+            color: #022b49;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        .video-description {
+            font-size: 0.85rem;
+            color: #2c5270;
+            line-height: 1.45;
+            margin: 0.5rem 0 0.8rem;
+        }
+
+        .video-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            border-top: 1px solid rgba(30, 111, 223, 0.2);
+            padding-top: 12px;
+        }
+
+        .stat-group {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1f5582;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 40px;
+            background: #eef2ff;
+            color: #0a2f6c;
+            font-weight: 500;
+            transition: 0.15s;
+        }
+
+        .like-btn.liked {
+            color: #e34234;
+            background: #ffe6e5;
+        }
+
+        .like-btn i {
+            font-size: 1rem;
+        }
+
+        .delete-btn {
+            background: rgba(220, 53, 69, 0.1);
+            border: none;
+            padding: 5px 12px;
+            border-radius: 40px;
+            color: #b91c2c;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.1s;
+        }
+
+        .delete-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* 管理员区域折叠/展开 */
+        .admin-section {
+            margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            border: 1px solid #b3d4fc;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .admin-header {
+            background: #0a2f6c;
+            padding: 1rem 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .admin-header i {
+            transition: transform 0.2s;
+        }
+
+        .admin-panel {
+            padding: 1.5rem 1.8rem;
+            transition: 0.2s;
+            display: none;
+        }
+
+        .admin-panel.show {
+            display: block;
+        }
+
+        .admin-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0a2f6c;
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 1rem;
+            align-items: flex-end;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .input-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+            color: #044a7a;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 0.5rem 0.8rem;
+            border-radius: 28px;
+            border: 1px solid #b9d3f0;
+            background: white;
+            outline: none;
+        }
+
+        .btn-upload, .admin-login-btn {
+            background: #1e6fdf;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-upload:hover, .admin-login-btn:hover {
+            background: #0a4b9e;
+        }
+
+        .login-area {
+            background: #eef2ff;
+            padding: 1rem;
+            border-radius: 32px;
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .login-input {
+            flex: 1;
+        }
+
+        .login-input input {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 32px;
+            border: 1px solid #aac8f0;
+        }
+
+        .logout-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eef2ff;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #2c5a7a;
+            padding-bottom: 1rem;
+        }
+
+        @media (max-width: 680px) {
+            .container { padding: 1rem; }
+            .hero h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-rocket"></i> 星途物理教育科普公益服务团 <i class="fas fa-star-of-life"></i></h1>
+        <div class="slogan">🌌 星河万顷赴乡野，格物致知启新程 🌾</div>
+        <div class="mission"><i class="fas fa-lightbulb"></i> 用物理之光，照乡村星途；用专业之热，暖童心梦想。</div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stats-card"><i class="fas fa-eye"></i> <span id="globalVisitSpan">0</span> 总访问</div>
+        <div style="font-size:0.75rem;"><i class="fas fa-globe"></i> 连入互联网 · 实时数据</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="lecture"><i class="fas fa-chalkboard-user"></i> 讲课</button>
+        <button class="tab-btn" data-tab="simulation"><i class="fas fa-microchip"></i> 仿真</button>
+        <button class="tab-btn" data-tab="microvideo"><i class="fas fa-video"></i> 微视频</button>
+    </div>
+
+    <div id="lecturePanel" class="panel active-panel"><div class="video-grid" id="lectureGrid"></div></div>
+    <div id="simulationPanel" class="panel"><div class="video-grid" id="simulationGrid"></div></div>
+    <div id="microvideoPanel" class="panel"><div class="video-grid" id="microvideoGrid"></div></div>
+
+    <!-- 管理员区域 (折叠/展开) -->
+    <div class="admin-section">
+        <div class="admin-header" id="adminHeader">
+            <span><i class="fas fa-lock"></i> 内容管理中心 · 管理员</span>
+            <i class="fas fa-chevron-down" id="toggleIcon"></i>
+        </div>
+        <div class="admin-panel" id="adminPanel">
+            <!-- 管理员登录/状态 -->
+            <div id="adminAuthArea"></div>
+            <!-- 发布表单 (只有登录后可见) -->
+            <div id="publishFormArea" style="display: none;">
+                <div class="admin-title"><i class="fas fa-cloud-upload-alt"></i> 发布新视频</div>
+                <div class="form-row">
+                    <div class="input-group"><label>视频标题 *</label><input type="text" id="videoTitle" placeholder="例: 电磁感应现象"></div>
+                    <div class="input-group"><label>分类 *</label>
+                        <select id="videoCategory"><option value="lecture">讲课</option><option value="simulation">仿真</option><option value="microvideo">微视频</option></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label>视频简介</label><textarea id="videoDesc" rows="2" placeholder="科普内容简介..."></textarea></div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group" style="flex:2;"><label>视频地址 (URL) 或 上传本地文件</label><input type="text" id="videoUrl" placeholder="https://... 或选择文件自动填充"></div>
+                    <div class="input-group"><label>上传本地视频</label><input type="file" id="localVideoUpload" accept="video/mp4,video/webm,video/ogg"></div>
+                    <button class="btn-upload" id="publishVideoBtn"><i class="fas fa-plus-circle"></i> 发布视频</button>
+                </div>
+                <div style="font-size:0.7rem; margin-top:6px;"><i class="fas fa-info-circle"></i> 注意: 发布的视频将立即展示在前台，管理员可删除任意视频。</div>
+                <hr style="margin: 20px 0 10px; border-color:#c2dcff;">
+                <div class="admin-title"><i class="fas fa-trash-alt"></i> 视频管理 (可删除)</div>
+                <div id="adminVideoList" style="max-height: 260px; overflow-y: auto; background:#f8fcff; border-radius: 28px; padding: 12px;"></div>
+            </div>
+        </div>
+    </div>
+    <footer><i class="fas fa-atom"></i> 用物理之光，照乡村星途 · 管理员拥有发布/删除权限</footer>
+</div>
+
+<script>
+    // ---------- 固定管理员账号密码 ----------
+    const ADMIN_USER = "staradmin";
+    const ADMIN_PASS = "physics2026";
+
+    // 视频数据
+    let videoResources = [
+        { id: "v1", title: "【讲课】牛顿第一定律·惯性世界", category: "lecture", description: "从生活场景出发，生动讲解牛顿第一定律，让孩子们轻松理解惯性现象。", videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", views: 128, likes: 24 },
+        { id: "v2", title: "【仿真互动】抛体运动模拟器演示", category: "simulation", description: "仿真类视频：通过动画模拟斜抛运动，探究角度与射程关系。", videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", views: 95, likes: 17 },
+        { id: "v3", title: "【科普微视频】宇宙中的引力波", category: "microvideo", description: "教学微视频：引力波的发现与意义，激发对宇宙物理的好奇。", videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFunflies.mp4", views: 210, likes: 42 },
+        { id: "v4", title: "【教学微视频】电路基础：串联与并联", category: "microvideo", description: "通过实际灯泡实验，区分串联并联，适合乡村物理课堂。", videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCar.mp4", views: 156, likes: 31 },
+        { id: "v5", title: "【讲课】声现象与回声", category: "lecture", description: "声音的产生、传播以及回声测距，趣味物理实验结合。", videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4", views: 87, likes: 12 }
+    ];
+
+    // 全局访问量
+    let totalVisits = localStorage.getItem('star_physics_visits') ? parseInt(localStorage.getItem('star_physics_visits')) : 0;
+    if (!sessionStorage.getItem('star_visited_flag')) {
+        totalVisits++;
+        localStorage.setItem('star_physics_visits', totalVisits);
+        sessionStorage.setItem('star_visited_flag', 'true');
+    }
+    document.getElementById('globalVisitSpan').innerText = totalVisits;
+
+    // 持久化视频数据
+    function persistVideoData() { localStorage.setItem('star_physics_videos', JSON.stringify(videoResources)); }
+    function loadVideoData() {
+        const stored = localStorage.getItem('star_physics_videos');
+        if (stored) { try { let parsed = JSON.parse(stored); if (Array.isArray(parsed) && parsed.length) videoResources = parsed; } catch(e) {} }
+        videoResources.forEach(v => { if (v.views === undefined) v.views = 0; if (v.likes === undefined) v.likes = 0; });
+    }
+
+    // 点赞状态存储
+    function getUserLikesMap() { let stored = localStorage.getItem('star_video_likes_status'); try { return stored ? JSON.parse(stored) : {}; } catch(e){ return {}; } }
+    function saveUserLikesMap(map) { localStorage.setItem('star_video_likes_status', JSON.stringify(map)); }
+
+    // 渲染所有视频
+    function renderAllVideos() {
+        renderCategory('lecture');
+        renderCategory('simulation');
+        renderCategory('microvideo');
+        attachVideoInteractions();
+        if (isAdminLoggedIn()) renderAdminVideoList();  // 管理员登录后刷新删除列表
+    }
+
+    function renderCategory(cat) {
+        const filtered = videoResources.filter(v => v.category === cat);
+        const container = document.getElementById(cat + 'Grid');
+        if (!container) return;
+        if (filtered.length === 0) { container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; background:rgba(255,255,250,0.7); border-radius: 2rem;">✨ 暂无视频，管理员可登录后上传 ✨</div>`; return; }
+        const likesMap = getUserLikesMap();
+        let html = '';
+        filtered.forEach(v => {
+            const isLiked = likesMap[v.id] === true;
+            const likedClass = isLiked ? 'liked' : '';
+            const likeIcon = isLiked ? 'fas fa-heart' : 'far fa-heart';
+            html += `
+                <div class="video-card" data-video-id="${v.id}">
+                    <div class="video-wrapper"><video controls preload="metadata" src="${escapeHtml(v.videoUrl)}" poster="https://placehold.co/600x400/0a2f6c/white?text=星途物理"></video></div>
+                    <div class="card-content">
+                        <div class="video-title">${escapeHtml(v.title)}<span class="category-badge">${cat === 'lecture' ? '讲课' : (cat === 'simulation' ? '仿真' : '微视频')}</span></div>
+                        <div class="video-description">${escapeHtml(v.description)}</div>
+                        <div class="video-stats">
+                            <div class="stat-group">
+                                <div class="stat-item"><i class="fas fa-eye"></i> <span class="view-count-${v.id}">${v.views}</span> 观看</div>
+                                <button class="like-btn ${likedClass}" data-id="${v.id}"><i class="${likeIcon}"></i> <span class="like-count-${v.id}">${v.likes}</span> 点赞</button>
+                            </div>
+                            ${isAdminLoggedIn() ? `<button class="delete-btn" data-delid="${v.id}"><i class="fas fa-trash"></i> 删除</button>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function attachVideoInteractions() {
+        // 观看量增加（播放时，每个会话仅一次）
+        document.querySelectorAll('.video-card video').forEach(video => {
+            if (video.hasAttribute('data-listener')) return;
+            video.setAttribute('data-listener', 'true');
+            const card = video.closest('.video-card');
+            const videoId = card?.getAttribute('data-video-id');
+            if (videoId) video.addEventListener('play', () => incrementViewCount(videoId));
+        });
+        // 点赞逻辑
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            if (btn.getAttribute('data-listener-attach')) return;
+            btn.setAttribute('data-listener-attach', 'true');
+            const vid = btn.getAttribute('data-id');
+            btn.addEventListener('click', (e) => { e.stopPropagation(); if(vid) toggleLike(vid, btn); });
+        });
+        // 删除按钮 (仅管理员可见)
+        if (isAdminLoggedIn()) {
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                if (btn.getAttribute('data-del-listener')) return;
+                btn.setAttribute('data-del-listener', 'true');
+                const delId = btn.getAttribute('data-delid');
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (delId && confirm('确定要永久删除此视频吗？')) deleteVideoById(delId);
+                });
+            });
+        }
+    }
+
+    function incrementViewCount(videoId) {
+        const video = videoResources.find(v => v.id === videoId);
+        if (!video) return;
+        if (sessionStorage.getItem(`watched_${videoId}`)) return;
+        video.views = (video.views || 0) + 1;
+        sessionStorage.setItem(`watched_${videoId}`, 'true');
+        persistVideoData();
+        const viewSpan = document.querySelector(`.view-count-${videoId}`);
+        if (viewSpan) viewSpan.innerText = video.views;
+    }
+
+    function toggleLike(videoId, btnElement) {
+        const video = videoResources.find(v => v.id === videoId);
+        if (!video) return;
+        const likesMap = getUserLikesMap();
+        const wasLiked = likesMap[videoId] === true;
+        if (wasLiked) {
+            video.likes = Math.max(0, (video.likes || 0) - 1);
+            likesMap[videoId] = false;
+            btnElement.classList.remove('liked');
+            const icon = btnElement.querySelector('i');
+            if (icon) icon.className = 'far fa-heart';
+        } else {
+            video.likes = (video.likes || 0) + 1;
+            likesMap[videoId] = true;
+            btnElement.classList.add('liked');
+            const icon = btnElement.querySelector('i');
+            if (icon) icon.className = 'fas fa-heart';
+        }
+        saveUserLikesMap(likesMap);
+        persistVideoData();
+        const likeSpan = btnElement.querySelector(`.like-count-${videoId}`);
+        if (likeSpan) likeSpan.innerText = video.likes;
+        else { const alt = document.querySelector(`.like-count-${videoId}`); if(alt) alt.innerText = video.likes; }
+    }
+
+    function deleteVideoById(videoId) {
+        videoResources = videoResources.filter(v => v.id !== videoId);
+        persistVideoData();
+        renderAllVideos();  // 重新渲染前台+后台列表
+        if (isAdminLoggedIn()) renderAdminVideoList();
+    }
+
+    // 管理员登录状态管理
+    let adminLoggedIn = false;
+    function isAdminLoggedIn() { return adminLoggedIn; }
+
+    function renderAdminAuth() {
+        const authDiv = document.getElementById('adminAuthArea');
+        const publishDiv = document.getElementById('publishFormArea');
+        if (!adminLoggedIn) {
+            authDiv.innerHTML = `<div class="login-area"><div class="login-input"><input type="text" id="adminUser" placeholder="管理员账号"></div><div class="login-input"><input type="password" id="adminPass" placeholder="密码"></div><button class="admin-login-btn" id="doLoginBtn"><i class="fas fa-key"></i> 登录管理</button></div>`;
+            publishDiv.style.display = 'none';
+            document.getElementById('doLoginBtn')?.addEventListener('click', () => {
+                const user = document.getElementById('adminUser').value;
+                const pwd = document.getElementById('adminPass').value;
+                if (user === ADMIN_USER && pwd === ADMIN_PASS) {
+                    adminLoggedIn = true;
+                    renderAdminAuth();
+                    renderAllVideos();    // 刷新前台显示删除按钮
+                    if (document.getElementById('adminPanel').classList.contains('show')) renderAdminVideoList();
+                } else { alert("账号或密码错误！无法发布或删除视频。"); }
+            });
+        } else {
+            authDiv.innerHTML = `<div class="logout-info"><span><i class="fas fa-user-check"></i> 管理员已登录 · 拥有发布/删除权限</span><button id="adminLogoutBtn" class="delete-btn" style="background:#e2eafc;"><i class="fas fa-sign-out-alt"></i> 退出登录</button></div>`;
+            publishDiv.style.display = 'block';
+            document.getElementById('adminLogoutBtn')?.addEventListener('click', () => {
+                adminLoggedIn = false;
+                renderAdminAuth();
+                renderAllVideos();   // 刷新前台隐藏删除按钮
+                const panel = document.getElementById('adminPanel');
+                if (panel && panel.classList.contains('show')) renderAdminVideoList(); // 清空列表
+            });
+            renderAdminVideoList();
+        }
+    }
+
+    // 管理员视频列表（可快速删除）
+    function renderAdminVideoList() {
+        const container = document.getElementById('adminVideoList');
+        if (!container) return;
+        if (!adminLoggedIn) { container.innerHTML = ''; return; }
+        if (videoResources.length === 0) { container.innerHTML = '<div style="padding: 1rem; text-align:center;">暂无任何视频，点击上方发布新视频</div>'; return; }
+        let html = '<ul style="list-style: none; padding:0; margin:0;">';
+        videoResources.forEach(v => {
+            html += `<li style="display: flex; justify-content: space-between; align-items: center; background: white; margin: 8px 0; padding: 10px 12px; border-radius: 40px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+                        <div><strong>${escapeHtml(v.title)}</strong><span style="font-size:0.7rem; margin-left:8px; background:#eef2ff; padding:2px 8px; border-radius:20px;">${v.category==='lecture'?'讲课':v.category==='simulation'?'仿真':'微视频'}</span><div style="font-size:0.7rem; color:#3a6ea5;">观看:${v.views} 👍:${v.likes}</div></div>
+                        <button class="delete-btn" data-delid="${v.id}" style="background:#ffe0e0;"><i class="fas fa-trash"></i> 删除</button>
+                    </li>`;
+        });
+        html += '</ul>';
+        container.innerHTML = html;
+        container.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-delid');
+                if (id && confirm('永久删除视频，不可恢复。确定吗？')) deleteVideoById(id);
+            });
+        });
+    }
+
+    // 发布新视频（必须管理员登录）
+    function publishNewVideo() {
+        if (!adminLoggedIn) { alert("请先登录管理员账号！"); return; }
+        const title = document.getElementById('videoTitle').value.trim();
+        const category = document.getElementById('videoCategory').value;
+        const desc = document.getElementById('videoDesc').value.trim();
+        let videoUrl = document.getElementById('videoUrl').value.trim();
+        const fileInput = document.getElementById('localVideoUpload');
+        if (!title) { alert("请填写视频标题"); return; }
+        let finalUrl = videoUrl;
+        if (fileInput.files && fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            if (!file.type.startsWith('video/')) { alert("请上传视频文件 (mp4/webm等)"); return; }
+            finalUrl = URL.createObjectURL(file);
+        }
+        if (!finalUrl) { alert("请输入视频链接或选择本地视频文件"); return; }
+        const newId = 'vid_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        const newVideo = {
+            id: newId, title: title, category: category,
+            description: desc || "星途物理公益科普视频",
+            videoUrl: finalUrl, views: 0, likes: 0
+        };
+        videoResources.unshift(newVideo);
+        persistVideoData();
+        renderAllVideos();
+        document.getElementById('videoTitle').value = '';
+        document.getElementById('videoDesc').value = '';
+        document.getElementById('videoUrl').value = '';
+        document.getElementById('localVideoUpload').value = '';
+        alert(`✅ 视频「${title}」已发布！`);
+        const targetBtn = document.querySelector(`.tab-btn[data-tab="${category}"]`);
+        if (targetBtn) targetBtn.click();
+        if (isAdminLoggedIn()) renderAdminVideoList();
+    }
+
+    // Tab切换
+    function initTabs() {
+        const btns = document.querySelectorAll('.tab-btn');
+        const panels = { lecture: document.getElementById('lecturePanel'), simulation: document.getElementById('simulationPanel'), microvideo: document.getElementById('microvideoPanel') };
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                Object.values(panels).forEach(p => p.classList.remove('active-panel'));
+                if (target === 'lecture') panels.lecture.classList.add('active-panel');
+                else if (target === 'simulation') panels.simulation.classList.add('active-panel');
+                else if (target === 'microvideo') panels.microvideo.classList.add('active-panel');
+            });
+        });
+    }
+
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // 折叠管理员面板
+    const adminHeader = document.getElementById('adminHeader');
+    const adminPanelDiv = document.getElementById('adminPanel');
+    const toggleIconSpan = document.getElementById('toggleIcon');
+    adminHeader.addEventListener('click', () => {
+        adminPanelDiv.classList.toggle('show');
+        toggleIconSpan.classList.toggle('fa-chevron-down');
+        toggleIconSpan.classList.toggle('fa-chevron-up');
+        if (adminPanelDiv.classList.contains('show') && adminLoggedIn) renderAdminVideoList();
+    });
+    document.getElementById('publishVideoBtn')?.addEventListener('click', publishNewVideo);
+    
+    loadVideoData();
+    renderAdminAuth();
+    renderAllVideos();
+    initTabs();
+    // 添加panel样式
+    const style = document.createElement('style');
+    style.textContent = `.panel { display: none; } .panel.active-panel { display: block; }`;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
